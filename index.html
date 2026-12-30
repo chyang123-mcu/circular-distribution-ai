@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>循環流通 AI 決策系統</title><link rel="stylesheet" href="assets/style.css"></head><body>
+<header><div><h1>♻️ 循環流通 AI 決策系統</h1><p>循環經濟導向之流通服務業 AI 商業模式組合決策與應用系統</p></div>
+<span class="badge">模擬資料展示版</span></header>
+<nav><button data-tab="t1" class="on">① 企業與資源</button><button data-tab="t2">② 智慧建議</button><button data-tab="t3">③ 導入行動</button><button data-tab="t4">分析依據</button></nav>
+<main>
+<section id="t1">
+  <h2>選擇最接近您的企業類型</h2><div id="ents" class="grid g3"></div>
+  <h2>調整資源與目標</h2><div id="sliders" class="grid g2"></div>
+  <h2>換成貴公司的數字</h2>
+  <div class="card"><p>下載範本，用 Excel 填入各模式的工時、運能、耗能、減廢量與治理分數，存成 CSV（UTF-8）後匯入。資料只在您的電腦處理。</p>
+  <button id="tpl">下載 CSV 範本</button> <label class="btn">匯入 CSV<input id="csv" type="file" accept=".csv" hidden></label> <span id="msg"></span></div>
+  <p><button class="primary" data-go="t2">查看智慧建議 →</button></p>
+</section>
+<section id="t2" hidden><div id="summary"></div><div id="kpis" class="grid g3"></div>
+  <h2>六個 AI 商業模式</h2><div id="cards" class="grid g3"></div>
+  <h2>四大觀點表現</h2><div class="card center" id="radar"></div>
+</section>
+<section id="t3" hidden><h2>建議導入順序</h2><div id="roadmap"></div>
+  <h2>主管覆核</h2><div class="card"><p>AI 僅提供建議，導入前由負責人確認。</p>
+  <button id="ok" class="primary">核准</button> <button id="no">退回</button> <button id="exp">匯出覆核紀錄</button><ul id="log"></ul></div>
+</section>
+<section id="t4" hidden><h2>VIKOR 排序</h2><div id="rank"></div><h2>準則權重（DEMATEL→DANP）</h2><div id="crit"></div></section>
+</main>
+<footer>全部為虛構模擬資料，不可作為研究結果或投資依據。</footer>
+<script src="data/sim-data.js"></script><script src="src/core.js"></script><script src="src/app.js"></script>
+</body></html>

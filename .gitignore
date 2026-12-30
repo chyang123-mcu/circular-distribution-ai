@@ -1,0 +1,4 @@
+*.csv
+*.xlsx
+review-log*.json
+.env

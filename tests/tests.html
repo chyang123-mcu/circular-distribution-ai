@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset="utf-8"><title>tests</title><pre id="out"></pre>
+<script src="../data/sim-data.js"></script><script src="../src/core.js"></script>
+<script>
+const out = [], ok = (n, c) => out.push((c ? 'PASS ' : 'FAIL ') + n);
+const r = Core.run(SIM, SIM.enterprises[0]);
+ok('權重和為 1', Math.abs(r.dm.w.reduce((a, b) => a + b) - 1) < 1e-6);
+ok('資料維度', SIM.direct.length === 12 && SIM.direct.every((x, i) => x.length === 12 && x[i] === 0) && SIM.alternatives.every(a => a.performance.length === 12));
+ok('Q 介於 0 與 1', r.vk.Q.every(q => q >= 0 && q <= 1));
+SIM.enterprises.forEach(e => {
+  const { plan: p, vk } = Core.run(SIM, e);
+  ok(e.name + ' 符合全部硬限制', p && Core.violations(SIM, p.x, p, e).length === 0);
+  out.push('  → ' + SIM.alternatives.filter((_, k) => p.x[k]).map(a => a.name).join('、') + ' | 缺口 ' + JSON.stringify(p.dev, (k, v) => typeof v === 'number' ? +v.toFixed(2) : v) + ' | 成本 ' + p.cost);
+});
+ok('預算 0 不導入', Core.run(SIM, { ...SIM.enterprises[0], budget: 0 }).plan.x.every(v => !v));
+ok('減廢扣除重疊', Core.totals(SIM, [1, 0, 1, 0, 0, 0], r.vk.Q).waste === 14);
+document.getElementById('out').textContent = out.join('\n');
+</script>
